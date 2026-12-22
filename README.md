@@ -3,6 +3,7 @@
 Solutions to problems from UVa, LeetCode, Codeforces and local contests, in C++, Java and C, with tests.
 
 - [`uva`](uva): judge-ready solutions in C++ and Java, by topic
+- [`leetcode`](leetcode) and [`codeforces`](codeforces): solutions in C++
 - [`java`](java): solutions written as small, reusable methods
 - [`c`](c): a few solutions in C
 
@@ -154,6 +155,25 @@ mvn test
 ```
 
 Needs Java 17 or newer and Maven.
+
+## LeetCode and Codeforces in C++
+
+| Problem | Approach |
+| --- | --- |
+| [19 - Remove Nth Node From End of List](leetcode/0019_remove_nth_from_end.hpp) | Two pointers, n nodes apart. |
+| [232 - Implement Queue using Stacks](leetcode/0232_queue_using_stacks.hpp) | One stack for input, one for output. |
+| [236 - Lowest Common Ancestor of a Binary Tree](leetcode/0236_lowest_common_ancestor.hpp) | The first node with a match on both sides. |
+| [572 - Subtree of Another Tree](leetcode/0572_subtree_of_another_tree.hpp) | Compare the trees at every node. |
+| [733 - Flood Fill](leetcode/0733_flood_fill.hpp) | Depth-first search. |
+| [1360 - Number of Days Between Two Dates](leetcode/1360_days_between_dates.hpp) | Count the days since 1971 for both dates. |
+| [3133 - Minimum Array End](leetcode/3133_minimum_array_end.hpp) | Write n - 1 into the zero bits of x. |
+| [Codeforces Round 1065 (Div. 3) A](codeforces/round-1065-div3-a.cpp) | Closed formula. |
+
+```bash
+cmake -S leetcode -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
 
 ## C
 
