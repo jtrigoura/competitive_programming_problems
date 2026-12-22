@@ -1,1 +1,8 @@
+build/
+target/
+.idea/
+.vscode/
+*.iml
+*.class
 *.exe
+*.o
