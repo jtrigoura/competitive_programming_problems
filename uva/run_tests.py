@@ -1,6 +1,6 @@
 """Compile every solution and compare its output with test.out.
 
-Usage: python run_tests.py [cpp|java] [problem id ...]
+Usage: python run_tests.py [c|cpp|java] [problem id ...]
 """
 import subprocess
 import sys
@@ -9,11 +9,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+LANGS = ["c", "cpp", "java"]
 
 
 def run(lang, folder):
     with tempfile.TemporaryDirectory() as tmp:
-        if lang == "cpp":
+        if lang == "c":
+            build = ["gcc", "-std=c11", "-O2", "-o", f"{tmp}/main", str(folder / "main.c"), "-lm"]
+            command = [f"{tmp}/main"]
+        elif lang == "cpp":
             build = ["g++", "-std=c++17", "-O2", "-o", f"{tmp}/main", str(folder / "main.cpp")]
             command = [f"{tmp}/main"]
         else:
@@ -30,7 +34,7 @@ def run(lang, folder):
 
 def main():
     args = sys.argv[1:]
-    langs = [a for a in args if a in ("cpp", "java")] or ["cpp", "java"]
+    langs = [a for a in args if a in LANGS] or LANGS
     ids = {a for a in args if a.isdigit()}
     folders = [f.parent for f in sorted(ROOT.glob("*/*/test.in"))]
     jobs = [(lang, f) for lang in langs for f in folders if not ids or f.name.split("-")[0] in ids]

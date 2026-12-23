@@ -2,14 +2,25 @@
 
 Solutions to problems from UVa, LeetCode, Codeforces and local contests, in C++, Java and C, with tests.
 
-- [`uva`](uva): judge-ready solutions in C++ and Java, by topic
-- [`leetcode`](leetcode) and [`codeforces`](codeforces): solutions in C++
-- [`java`](java): solutions written as small, reusable methods
-- [`c`](c): a few solutions in C
+Every UVa, LeetCode and Codeforces solution is available in C, C++ and Java.
+
+**Browse by platform**
+
+- [`uva`](uva): judge-ready solutions, by topic
+- [`leetcode`](leetcode): solutions with a test program for each language
+- [`codeforces`](codeforces): judge-ready solutions
+
+**Browse by language**
+
+- [`c`](c): all of the above in C, plus a few separate solutions
+- [`cpp`](cpp): all of the above in C++
+- [`java`](java): all of the above in Java, plus separate solutions written as small, reusable methods
+
+The platform folders hold the originals and the tests. After changing a solution there, run `python sync_languages.py` to update the language folders.
 
 ## UVa by topic
 
-45 UVa problems in both C++ and Java, grouped like the chapters of *Competitive Programming 3*. Each folder has `main.cpp`, `Main.java` and a small test, and both programs read standard input and write standard output the way the judge expects.
+45 UVa problems in C, C++ and Java, grouped like the chapters of *Competitive Programming 3*. Each folder has `main.c`, `main.cpp`, `Main.java` and a small test, and all three programs read standard input and write standard output the way the judge expects.
 
 ### Data structures
 
@@ -69,7 +80,7 @@ Solutions to problems from UVa, LeetCode, Codeforces and local contests, in C++,
 | [543 - Goldbach's Conjecture](uva/math/543-goldbachs-conjecture) | Sieve the primes, then take the smallest odd prime a for which n - a is also prime. |
 | [374 - Big Mod](uva/math/374-big-mod) | Modular exponentiation by repeated squaring. |
 | [10104 - Euclid Problem](uva/math/10104-euclid-problem) | Extended Euclid, which already gives the pair with the smallest |X| + |Y|. |
-| [495 - Fibonacci Freeze](uva/math/495-fibonacci-freeze) | Precompute the first 5000 Fibonacci numbers with big integers. The C++ version stores 18 digits per limb. |
+| [495 - Fibonacci Freeze](uva/math/495-fibonacci-freeze) | Precompute the first 5000 Fibonacci numbers with big integers. The C and C++ versions store 18 digits per limb. |
 | [10229 - Modular Fibonacci](uva/math/10229-modular-fibonacci) | Raise the Fibonacci matrix to the n-th power, with every product taken modulo 2^m. |
 
 ### Strings
@@ -96,7 +107,7 @@ python uva/run_tests.py            # everything
 python uva/run_tests.py cpp 820    # one language, one problem
 ```
 
-Needs Python 3, g++ and a JDK.
+Needs Python 3, gcc, g++ and a JDK.
 
 ## Java
 
@@ -156,7 +167,9 @@ mvn test
 
 Needs Java 17 or newer and Maven.
 
-## LeetCode and Codeforces in C++
+## LeetCode and Codeforces
+
+Each link goes to the C++ version. The C and Java versions are next to it with the same name.
 
 | Problem | Approach |
 | --- | --- |
@@ -173,6 +186,10 @@ Needs Java 17 or newer and Maven.
 cmake -S leetcode -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
+
+mkdir -p build/java
+javac -d build/java leetcode/*.java
+java -cp build/java Tests
 ```
 
 ## C

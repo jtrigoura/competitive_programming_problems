@@ -1,6 +1,6 @@
 // UVa 495 - Fibonacci Freeze
-// Precompute the first 5000 Fibonacci numbers with big integers. The C++ version stores 18 digits
-// per limb.
+// Precompute the first 5000 Fibonacci numbers with big integers. The C and C++ versions store 18
+// digits per limb.
 #include <bits/stdc++.h>
 using namespace std;
 
